@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico RENACER · Facu Tomba</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap');
+
+:root {
+  --bg: #07070F;
+  --surface: #0E0E1A;
+  --border: rgba(255,255,255,0.07);
+  --gold: #C49012;
+  --gold-dim: rgba(196,144,18,0.15);
+  --gold-glow: rgba(196,144,18,0.06);
+  --text: #E8E4DC;
+  --text-dim: rgba(232,228,220,0.45);
+  --text-mid: rgba(232,228,220,0.7);
+  --accent: #BF2555;
+  --radius: 3px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BG texture ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(196,144,18,0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  opacity: 0.8;
+}
+
+.title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.title em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.subtitle {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+  line-height: 1.8;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.divider {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.3;
+  margin: 2rem auto;
+}
+
+/* ── Intro card ── */
+.intro-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--gold);
+  padding: 1.5rem;
+  margin-bottom: 3rem;
+  border-radius: var(--radius);
+}
+
+.intro-card p {
+  font-size: 11.5px;
+  color: var(--text-mid);
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+}
+
+/* ── Progress ── */
+.progress-wrap {
+  margin-bottom: 2.5rem;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.progress-label {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.progress-count {
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+.progress-bar {
+  height: 1px;
+  background: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), rgba(196,144,18,0.4));
+  transition: width 0.5s ease;
+}
+
+/* ── Area section ── */
+.area-section {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.area-section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.area-tag {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  opacity: 0.7;
+}
+
+.area-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+.area-desc {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+
+/* ── Questions ── */
+.question-block {
+  margin-bottom: 2.2rem;
+}
+
+.question-text {
+  font-size: 12px;
+  color: var(--text-mid);
+  margin-bottom: 1rem;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+
+.scale-wrap {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+
+.scale-label-text {
+  font-size: 9px;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+
+.scale-btn {
+  flex: 1;
+  height: 38px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: all 0.15s ease;
+  letter-spacing: 0.05em;
+  position: relative;
+}
+
+.scale-btn:hover {
+  border-color: rgba(196,144,18,0.4);
+  color: var(--text);
+  background: var(--gold-glow);
+}
+
+.scale-btn.selected {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ── Navigation ── */
+.nav-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+
+.btn-ghost:hover {
+  border-color: rgba(255,255,255,0.2);
+  color: var(--text);
+}
+
+.btn-primary {
+  background: var(--gold-dim);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.btn-primary:hover {
+  background: rgba(196,144,18,0.22);
+}
+
+.btn-primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── Results ── */
+.results-wrap {
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+
+.results-wrap.active { display: block; }
+
+.results-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.results-sub {
+  font-size: 10px;
+  color: var(--text-dim);
+  text-align: center;
+  letter-spacing: 0.1em;
+  margin-bottom: 3rem;
+}
+
+.radar-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+
+canvas#radar {
+  max-width: 100%;
+}
+
+.areas-results {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.area-result-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.2rem 1.4rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.area-result-card.high { border-left: 2px solid var(--gold); }
+.area-result-card.mid  { border-left: 2px solid rgba(100,150,200,0.5); }
+.area-result-card.low  { border-left: 2px solid rgba(191,37,85,0.5); }
+
+.result-name {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  flex: 1;
+}
+
+.result-score {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 300;
+  font-style: italic;
+  width: 50px;
+  text-align: right;
+}
+
+.result-score.high { color: var(--gold); }
+.result-score.mid  { color: rgba(130,180,220,0.9); }
+.result-score.low  { color: var(--accent); }
+
+.result-bar-wrap { width: 120px; }
+
+.result-bar {
+  height: 2px;
+  background: var(--border);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.result-bar-fill {
+  height: 100%;
+  border-radius: 1px;
+  transition: width 1s ease;
+}
+
+.result-bar-fill.high { background: var(--gold); }
+.result-bar-fill.mid  { background: rgba(130,180,220,0.7); }
+.result-bar-fill.low  { background: var(--accent); }
+
+.result-desc {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-top: 0.4rem;
+  letter-spacing: 0.02em;
+}
+
+.final-note {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--gold);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.final-note p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+
+.final-note span {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 1rem;
+  opacity: 0.7;
+}
+
+.btn-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.5rem auto 0;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.15s;
+  width: 100%;
+  max-width: 280px;
+}
+
+.btn-download:hover { background: rgba(196,144,18,0.22); }
+
+.btn-restart {
+  display: block;
+  margin: 1rem auto 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-restart:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+@media print {
+  body { background: #fff !important; color: #111 !important; }
+  .progress-wrap, #sectionsWrap, #navWrap, .btn-download, .btn-restart, .intro-card { display: none !important; }
+  .results-wrap { display: block !important; }
+  .header { margin-bottom: 1.5rem; }
+  .logo, .title, .subtitle { color: #111 !important; }
+  .title em { color: #a07010 !important; }
+  .results-title { color: #111 !important; }
+  .results-title em { color: #a07010 !important; }
+  .results-sub { color: #666 !important; }
+  .area-result-card { background: #f9f9f9 !important; border-color: #ddd !important; }
+  .area-result-card.high { border-left-color: #a07010 !important; }
+  .area-result-card.mid  { border-left-color: #4a80b0 !important; }
+  .area-result-card.low  { border-left-color: #bf2555 !important; }
+  .result-name { color: #333 !important; }
+  .result-desc { color: #666 !important; }
+  .result-score.high { color: #a07010 !important; }
+  .result-score.mid  { color: #4a80b0 !important; }
+  .result-score.low  { color: #bf2555 !important; }
+  .result-bar { background: #eee !important; }
+  .final-note { background: #f9f9f9 !important; border-color: #ddd !important; border-left-color: #a07010 !important; }
+  .final-note p { color: #444 !important; }
+  .final-note span { color: #a07010 !important; }
+}
+
+.btn-download {
+  display: block;
+  margin: 1rem auto 0;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-download:hover { background: rgba(196,144,18,0.22); }
+
+@media print {
+  body { background: #fff !important; color: #111 !important; }
+  body::before { display: none; }
+  .container { padding: 1rem; max-width: 100%; }
+  .logo { color: #8B6A0A !important; }
+  .title { color: #111 !important; font-size: 2rem !important; }
+  .title em { color: #8B6A0A !important; }
+  .subtitle, .results-sub { color: #555 !important; }
+  .results-title { color: #111 !important; }
+  .intro-card { display: none; }
+  .area-result-card { background: #f9f9f9 !important; border-color: #ddd !important; page-break-inside: avoid; }
+  .area-result-card.high { border-left-color: #8B6A0A !important; }
+  .area-result-card.mid  { border-left-color: #4a7abf !important; }
+  .area-result-card.low  { border-left-color: #a0203f !important; }
+  .result-name { color: #333 !important; }
+  .result-desc { color: #555 !important; }
+  .result-score.high { color: #8B6A0A !important; }
+  .result-score.mid  { color: #4a7abf !important; }
+  .result-score.low  { color: #a0203f !important; }
+  .result-bar { background: #eee !important; }
+  .result-bar-fill.high { background: #8B6A0A !important; }
+  .result-bar-fill.mid  { background: #4a7abf !important; }
+  .result-bar-fill.low  { background: #a0203f !important; }
+  .final-note { background: #f9f9f9 !important; border-color: #ddd !important; }
+  .final-note p { color: #444 !important; }
+  .final-note span { color: #8B6A0A !important; }
+  .btn-restart, .btn-download { display: none !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">Renacer · Facundo Tomba</div>
+    <h1 class="title">Diagnóstico de<br><em>áreas de vida</em></h1>
+    <div class="divider"></div>
+    <p class="subtitle">No hay respuestas correctas.<br>Solo hay lo que es verdad para vos ahora mismo.</p>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-card">
+    <p>Este diagnóstico mapea cómo te relacionás con cada área fundamental de tu vida. Respondé con lo primero que aparece — no con lo que creés que debería ser. Cada respuesta es una foto del momento presente. Vas a usarlo al inicio y al final del proceso para ver el movimiento real.</p>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-header">
+      <span class="progress-label">Progreso</span>
+      <span class="progress-count" id="progressCount">1 / 6</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width: 16.6%"></div>
+    </div>
+  </div>
+
+  <!-- Sections container -->
+  <div id="sectionsWrap">
+
+    <!-- ÁREA 1: ECONOMÍA -->
+    <div class="area-section active" data-area="0">
+      <div class="area-tag">Área 01</div>
+      <h2 class="area-title">Economía</h2>
+      <p class="area-desc">Cómo te relacionás con el dinero, la abundancia y tu capacidad de generarlo.</p>
+      <div id="questions-0"></div>
+    </div>
+
+    <!-- ÁREA 2: TRABAJO / PROPÓSITO -->
+    <div class="area-section" data-area="1">
+      <div class="area-tag">Área 02</div>
+      <h2 class="area-title">Trabajo & propósito</h2>
+      <p class="area-desc">Cómo vivís lo que hacés — si te expande o te contrae, si tiene sentido o es solo inercia.</p>
+      <div id="questions-1"></div>
+    </div>
+
+    <!-- ÁREA 3: VÍNCULOS -->
+    <div class="area-section" data-area="2">
+      <div class="area-tag">Área 03</div>
+      <h2 class="area-title">Vínculos</h2>
+      <p class="area-desc">La calidad de tus relaciones — con quienes amás, con quienes trabajás, con quien sos en presencia de otros.</p>
+      <div id="questions-2"></div>
+    </div>
+
+    <!-- ÁREA 4: ESPIRITUALIDAD -->
+    <div class="area-section" data-area="3">
+      <div class="area-tag">Área 04</div>
+      <h2 class="area-title">Espiritualidad</h2>
+      <p class="area-desc">Tu relación con lo que te trasciende — Dios, la fe, el sentido profundo de por qué estás acá.</p>
+      <div id="questions-3"></div>
+    </div>
+
+    <!-- ÁREA 5: SEXUALIDAD -->
+    <div class="area-section" data-area="4">
+      <div class="area-tag">Área 05</div>
+      <h2 class="area-title">Sexualidad</h2>
+      <p class="area-desc">Cómo vivís tu energía vital, tu deseo y tu presencia como ser sexuado en el mundo.</p>
+      <div id="questions-4"></div>
+    </div>
+
+    <!-- ÁREA 6: EMOCIÓN / AFECTO -->
+    <div class="area-section" data-area="5">
+      <div class="area-tag">Área 06</div>
+      <h2 class="area-title">Emoción & afecto</h2>
+      <p class="area-desc">Tu capacidad de sentir, de recibir y de dar afecto — y de estar presente en lo que te mueve.</p>
+      <div id="questions-5"></div>
+    </div>
+
+  </div>
+
+  <!-- Nav -->
+  <div class="nav-wrap" id="navWrap">
+    <button class="btn btn-ghost" id="btnPrev" onclick="navigate(-1)" style="visibility:hidden">← Anterior</button>
+    <button class="btn btn-primary" id="btnNext" onclick="navigate(1)">Siguiente →</button>
+  </div>
+
+  <!-- Results -->
+  <div class="results-wrap" id="resultsWrap">
+    <h2 class="results-title">Tu mapa<br><em>de vida</em></h2>
+    <p class="results-sub">Estado actual · <span id="resultDate"></span></p>
+
+    <div class="radar-wrap">
+      <canvas id="radar" width="420" height="420"></canvas>
+    </div>
+
+    <div class="areas-results" id="areasResults"></div>
+
+    <div class="final-note">
+      <p>"Lo que veas acá no define lo que sos,<br>pero sí desde qué lugar estás operando."</p>
+      <span>Facundo Tomba · Renacer</span>
+    </div>
+
+    <button class="btn-download" onclick="downloadResult()">
+      ↓ &nbsp;Guardar mi diagnóstico
+    </button>
+
+    <button class="btn-restart" onclick="restart()">Reiniciar diagnóstico</button>
+  </div>
+
+</div>
+
+<script>
+const AREAS = [
+  { name: 'Economía',        short: 'Econ.' },
+  { name: 'Trabajo',         short: 'Trabajo' },
+  { name: 'Vínculos',        short: 'Vínculos' },
+  { name: 'Espiritualidad',  short: 'Espirit.' },
+  { name: 'Sexualidad',      short: 'Sexual.' },
+  { name: 'Emoción',         short: 'Emoción' },
+];
+
+const QUESTIONS = [
+  // Economía
+  [
+    '¿Cuánta libertad real te da tu situación económica hoy?',
+    '¿Cuánta comodidad sentís al recibir dinero sin haberlo "ganado con esfuerzo"?',
+    '¿Cuánto confiás en tu capacidad de generar abundancia?',
+    '¿Cuánto te expande tu relación con el dinero?',
+  ],
+  // Trabajo / Propósito
+  [
+    '¿Cuánto sentido encontrás en lo que hacés día a día?',
+    '¿Cuánto sentís que tu trabajo refleja quién realmente sos?',
+    '¿Cuánto de lo que hacés está alineado con lo que realmente querés hacer?',
+    '¿Cuánta energía vital te da tu trabajo?',
+  ],
+  // Vínculos
+  [
+    '¿Cuán presentes y profundos son tus vínculos cercanos?',
+    '¿Cuánta facilidad tenés para mostrarte vulnerable con las personas que amás?',
+    '¿Cuánto de vos mismo mostrás realmente en las relaciones?',
+    '¿Cuánto te nutren tus vínculos más cercanos?',
+  ],
+  // Espiritualidad
+  [
+    '¿Cuán conectado te sentís a algo más grande que vos?',
+    '¿Cuánto te sostiene tu imagen de Dios o de lo trascendente?',
+    '¿Cuánta paz sentís cuando pensás en el sentido de tu vida?',
+    '¿Cuánto opera lo espiritual como fuente de fuerza en tu vida cotidiana?',
+  ],
+  // Sexualidad
+  [
+    '¿Cuánta comodidad sentís con tu sexualidad tal como es?',
+    '¿Cuánta facilidad tenés para pedir lo que querés en la intimidad?',
+    '¿Cuánta libertad sentís para expresar tu energía y tu deseo?',
+    '¿Cuánto te relacionás con tu deseo desde un lugar de paz?',
+  ],
+  // Emoción / Afecto
+  [
+    '¿Cuánta libertad sentís para sentir lo que sentís?',
+    '¿Cuánta facilidad tenés para recibir afecto?',
+    '¿Cuánto procesás tus emociones en lugar de evitarlas?',
+    '¿Cuánto espacio le das a lo que realmente te conmueve?',
+  ],
+];
+
+const REFLECTIONS = {
+  0: { // Economía
+    high: 'Tenés una relación fluida con el dinero. El trabajo ahora es profundizar esa libertad para que no dependa de condiciones externas.',
+    mid:  'Hay movimiento en esta área pero algo todavía frena el flujo. Probablemente una creencia heredada que dice que la abundancia tiene un precio.',
+    low:  'Esta área está pidiendo atención. Tu relación con el dinero está cargada de algo más viejo que vos — vale mirarlo.',
+  },
+  1: { // Trabajo
+    high: 'Tu trabajo y tu propósito están alineados. El desafío es sostener eso cuando el camino se vuelve incierto.',
+    mid:  'Hacés cosas que tienen sentido, pero algo no termina de cerrar. Preguntate si estás haciendo lo que querés o lo que creés que deberías querer.',
+    low:  'Hay una distancia grande entre lo que hacés y quien sos. Eso se siente como cansancio, pero en realidad es llamado.',
+  },
+  2: { // Vínculos
+    high: 'Tus vínculos son un sostén real. Desde acá podés dar y recibir sin calcular.',
+    mid:  'Hay amor en tus relaciones pero también distancia. Probablemente mostrás una parte de vos y escondés otra.',
+    low:  'Esta área guarda mucho material. La dificultad para conectar en profundidad casi siempre tiene raíz en algo anterior a los vínculos actuales.',
+  },
+  3: { // Espiritualidad
+    high: 'Tu conexión con lo trascendente es una fuente real de fuerza. Eso es un capital que pocos tienen consciente.',
+    mid:  'Hay una búsqueda genuina pero también algo que no termina de asentarse. Quizás la imagen de Dios que heredaste todavía opera más de lo que querés.',
+    low:  'Esta área guarda la llave de muchas otras. La relación con lo trascendente organiza todo lo demás — vale abrirla.',
+  },
+  4: { // Sexualidad
+    high: 'Tenés una relación relativamente libre con tu energía y tu deseo. El trabajo es sostenerla cuando aparece la incomodidad del otro.',
+    mid:  'Hay algo en esta área que todavía no se permite del todo. No es urgente — pero sí es importante.',
+    low:  'Esta área tiene mucha energía guardada. No como problema — como potencial que todavía no encontró su canal.',
+  },
+  5: { // Emoción
+    high: 'Tenés acceso real a lo que sentís. Eso es raro y valioso — y es la base de todo el trabajo profundo.',
+    mid:  'Sentís bastante, pero hay algo que filtrás antes de que llegue del todo. Preguntate qué emociones te permitís y cuáles evitás.',
+    low:  'Hay una distancia entre vos y lo que sentís. Eso no es frialdad — es protección. Y tiene sentido. Y también se puede soltar.',
+  },
+};
+
+function getReflection(areaIndex, level) {
+  return REFLECTIONS[areaIndex][level];
+}
+const SCALE_LABELS = ['muy poco', '', '', '', 'mucho'];
+
+let answers = Array(6).fill(null).map(() => Array(4).fill(null));
+let currentArea = 0;
+
+function getLevel(avg) {
+  if (avg >= 3.5) return 'high';
+  if (avg >= 2.5) return 'mid';
+  return 'low';
+}
+
+function buildQuestions() {
+  AREAS.forEach((area, ai) => {
+    const container = document.getElementById(`questions-${ai}`);
+    QUESTIONS[ai].forEach((q, qi) => {
+      const block = document.createElement('div');
+      block.className = 'question-block';
+      block.innerHTML = `
+        <div class="question-text">${q}</div>
+        <div class="scale-wrap" id="scale-${ai}-${qi}">
+          ${[1,2,3,4,5].map(v => `
+            <button class="scale-btn" onclick="pickAnswer(${ai},${qi},${v})" data-v="${v}">${v}</button>
+          `).join('')}
+        </div>
+        <div class="scale-labels">
+          <span class="scale-label-text">muy poco</span>
+          <span class="scale-label-text">mucho</span>
+        </div>
+      `;
+      container.appendChild(block);
+    });
+  });
+}
+
+function pickAnswer(ai, qi, val) {
+  answers[ai][qi] = val;
+  const wrap = document.getElementById(`scale-${ai}-${qi}`);
+  wrap.querySelectorAll('.scale-btn').forEach(b => {
+    b.classList.toggle('selected', parseInt(b.dataset.v) === val);
+  });
+  updateNextBtn();
+}
+
+function areaComplete(ai) {
+  return answers[ai].every(v => v !== null);
+}
+
+function updateNextBtn() {
+  const btn = document.getElementById('btnNext');
+  btn.disabled = !areaComplete(currentArea);
+}
+
+function navigate(dir) {
+  const sections = document.querySelectorAll('.area-section');
+  sections[currentArea].classList.remove('active');
+  currentArea += dir;
+
+  if (currentArea >= 6) {
+    showResults();
+    return;
+  }
+
+  sections[currentArea].classList.add('active');
+
+  // Progress
+  const pct = ((currentArea + 1) / 6) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = `${currentArea + 1} / 6`;
+
+  // Prev button
+  document.getElementById('btnPrev').style.visibility = currentArea > 0 ? 'visible' : 'hidden';
+
+  // Next button label
+  const btnNext = document.getElementById('btnNext');
+  btnNext.textContent = currentArea === 5 ? 'Ver resultados →' : 'Siguiente →';
+  updateNextBtn();
+}
+
+function areaAvg(ai) {
+  const vals = answers[ai].filter(v => v !== null);
+  if (!vals.length) return 0;
+  return vals.reduce((a,b) => a+b, 0) / vals.length;
+}
+
+function showResults() {
+  document.getElementById('sectionsWrap').style.display = 'none';
+  document.getElementById('navWrap').style.display = 'none';
+  document.getElementById('progressWrap').style.display = 'none';
+  document.getElementById('resultsWrap').classList.add('active');
+
+  const now = new Date();
+  document.getElementById('resultDate').textContent =
+    now.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  drawRadar();
+  buildAreaResults();
+}
+
+function drawRadar() {
+  const canvas = document.getElementById('radar');
+  const ctx = canvas.getContext('2d');
+  const cx = 210, cy = 210, R = 170;
+  const N = 6;
+  const avgs = AREAS.map((_, i) => areaAvg(i));
+
+  ctx.clearRect(0, 0, 420, 420);
+
+  // Background rings
+  [1,2,3,4,5].forEach(ring => {
+    ctx.beginPath();
+    for (let i = 0; i < N; i++) {
+      const angle = (Math.PI * 2 * i / N) - Math.PI / 2;
+      const r = (R * ring / 5);
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  // Axes
+  for (let i = 0; i < N; i++) {
+    const angle = (Math.PI * 2 * i / N) - Math.PI / 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + R * Math.cos(angle), cy + R * Math.sin(angle));
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // Data polygon
+  ctx.beginPath();
+  for (let i = 0; i < N; i++) {
+    const angle = (Math.PI * 2 * i / N) - Math.PI / 2;
+    const r = R * avgs[i] / 5;
+    const x = cx + r * Math.cos(angle);
+    const y = cy + r * Math.sin(angle);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(196,144,18,0.12)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(196,144,18,0.7)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Data points
+  for (let i = 0; i < N; i++) {
+    const angle = (Math.PI * 2 * i / N) - Math.PI / 2;
+    const r = R * avgs[i] / 5;
+    const x = cx + r * Math.cos(angle);
+    const y = cy + r * Math.sin(angle);
+    ctx.beginPath();
+    ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#C49012';
+    ctx.fill();
+  }
+
+  // Labels
+  ctx.font = '11px DM Mono, monospace';
+  ctx.fillStyle = 'rgba(232,228,220,0.55)';
+  ctx.textAlign = 'center';
+  for (let i = 0; i < N; i++) {
+    const angle = (Math.PI * 2 * i / N) - Math.PI / 2;
+    const r = R + 24;
+    const x = cx + r * Math.cos(angle);
+    const y = cy + r * Math.sin(angle);
+    ctx.fillText(AREAS[i].short, x, y + 4);
+  }
+}
+
+function buildAreaResults() {
+  const container = document.getElementById('areasResults');
+  const avgs = AREAS.map((_, i) => areaAvg(i));
+  const sorted = avgs.map((avg, i) => ({ i, avg })).sort((a,b) => b.avg - a.avg);
+
+  sorted.forEach(({ i, avg }) => {
+    const level = getLevel(avg);
+    const pct = (avg / 5) * 100;
+    const card = document.createElement('div');
+    card.className = `area-result-card ${level}`;
+    card.innerHTML = `
+      <div style="flex:1">
+        <div class="result-name">${AREAS[i].name}</div>
+        <div class="result-desc">${getReflection(i, level)}</div>
+      </div>
+      <div class="result-bar-wrap">
+        <div class="result-bar">
+          <div class="result-bar-fill ${level}" style="width: 0%" data-pct="${pct}"></div>
+        </div>
+      </div>
+      <div class="result-score ${level}">${avg.toFixed(1)}</div>
+    `;
+    container.appendChild(card);
+  });
+
+  // Animate bars
+  setTimeout(() => {
+    document.querySelectorAll('.result-bar-fill').forEach(el => {
+      el.style.width = el.dataset.pct + '%';
+    });
+  }, 100);
+}
+
+function downloadPDF() {
+  const date = new Date().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
+  document.title = `Diagnóstico RENACER · ${date}`;
+  window.print();
+}
+
+function restart() {
+  answers = Array(6).fill(null).map(() => Array(4).fill(null));
+  currentArea = 0;
+
+  document.getElementById('resultsWrap').classList.remove('active');
+  document.getElementById('areasResults').innerHTML = '';
+  document.getElementById('sectionsWrap').style.display = '';
+  document.getElementById('navWrap').style.display = '';
+  document.getElementById('progressWrap').style.display = '';
+
+  document.querySelectorAll('.area-section').forEach((s, i) => {
+    s.classList.toggle('active', i === 0);
+  });
+  document.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('progressFill').style.width = '16.6%';
+  document.getElementById('progressCount').textContent = '1 / 6';
+  document.getElementById('btnPrev').style.visibility = 'hidden';
+  document.getElementById('btnNext').textContent = 'Siguiente →';
+  updateNextBtn();
+}
+
+function downloadResult() {
+  const date = new Date().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const avgs = AREAS.map((_, i) => areaAvg(i));
+  const sorted = avgs.map((avg, i) => ({ i, avg })).sort((a,b) => b.avg - a.avg);
+
+  let cards = '';
+  sorted.forEach(({ i, avg }) => {
+    const level = getLevel(avg);
+    const pct = Math.round((avg / 5) * 100);
+    const colors = { high: '#C49012', mid: '#82B4DC', low: '#BF2555' };
+    const color = colors[level];
+    cards += `
+      <div style="background:#0E0E1A;border:1px solid rgba(255,255,255,0.07);border-left:3px solid ${color};padding:1.2rem 1.4rem;border-radius:3px;margin-bottom:0.8rem;">
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <div style="flex:1;">
+            <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(232,228,220,0.7);margin-bottom:0.4rem;">${AREAS[i].name}</div>
+            <div style="font-size:11px;color:rgba(232,228,220,0.45);line-height:1.6;">${getReflection(i, level)}</div>
+            <div style="margin-top:0.6rem;height:2px;background:rgba(255,255,255,0.07);border-radius:1px;">
+              <div style="height:100%;width:${pct}%;background:${color};border-radius:1px;"></div>
+            </div>
+          </div>
+          <div style="font-family:Georgia,serif;font-size:1.8rem;font-style:italic;color:${color};width:44px;text-align:right;">${avg.toFixed(1)}</div>
+        </div>
+      </div>`;
+  });
+
+  const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Diagnóstico RENACER · ${date}</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=DM+Mono:wght@300&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#07070F;color:#E8E4DC;font-family:'DM Mono',monospace;padding:2rem 1.5rem 4rem;max-width:560px;margin:0 auto;}
+</style>
+</head>
+<body>
+  <div style="text-align:center;margin-bottom:2.5rem;">
+    <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:#C49012;opacity:0.8;margin-bottom:1.2rem;">Renacer · Facundo Tomba</div>
+    <h1 style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;font-style:italic;line-height:1.15;margin-bottom:0.5rem;">Tu mapa de <em style="font-style:normal;font-weight:500;color:#C49012;">vida</em></h1>
+    <p style="font-size:10px;color:rgba(232,228,220,0.45);letter-spacing:0.08em;">Estado actual · ${date}</p>
+    <div style="width:40px;height:1px;background:#C49012;opacity:0.3;margin:1.5rem auto;"></div>
+  </div>
+  ${cards}
+  <div style="background:#0E0E1A;border:1px solid rgba(255,255,255,0.07);border-left:2px solid #C49012;padding:1.5rem;border-radius:3px;text-align:center;margin-top:2rem;">
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:rgba(232,228,220,0.7);line-height:1.7;">"Lo que veas acá no define lo que sos,<br>pero sí desde qué lugar estás operando."</p>
+    <span style="display:block;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#C49012;margin-top:1rem;opacity:0.7;">Facundo Tomba · Renacer</span>
+  </div>
+</body>
+</html>`;
+
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `diagnostico-renace-${date.replace(/ /g,'-')}.html`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// Init
+buildQuestions();
+updateNextBtn();
+</script>
+</body>
+</html>
